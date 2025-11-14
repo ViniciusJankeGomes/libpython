@@ -1,0 +1,61 @@
+{
+  "name": "echolumina",
+  "version": "1.0.0",
+  "description": "EchoLumina - AI-powered language learning mobile app",
+  "private": true,
+  "workspaces": [
+    "server",
+    "mobile"
+  ],
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../mobile && npm install",
+    "dev": "docker-compose up",
+    "dev:server": "cd server && npm run start:dev",
+    "dev:mobile": "cd mobile && npm start",
+    "build": "npm run build:server && npm run build:mobile",
+    "build:server": "cd server && npm run build",
+    "build:mobile": "cd mobile && npm run build",
+    "test": "npm run test:server && npm run test:mobile",
+    "test:server": "cd server && npm test",
+    "test:mobile": "cd mobile && npm test",
+    "lint": "npm run lint:server && npm run lint:mobile",
+    "lint:server": "cd server && npm run lint",
+    "lint:mobile": "cd mobile && npm run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "seed": "cd server && npm run seed",
+    "migrate": "cd server && npm run migration:run"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.45.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^14.0.1",
+    "prettier": "^3.0.0"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "license": "MIT"
+}
